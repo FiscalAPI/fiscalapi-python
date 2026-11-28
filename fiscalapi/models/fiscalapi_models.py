@@ -263,6 +263,7 @@ class ItemTax(BaseDto):
     tax_code: Optional[str] = Field(default=None, alias="taxCode", description="Código del impuesto.")
     tax_type_code: Optional[str] = Field(default=None, alias="taxTypeCode", description="Tipo de factor.")
     tax_rate: Optional[Decimal] = Field(default=None, alias="taxRate", description="Tasa del impuesto.")
+    base: Optional[Decimal] = Field(default=None, alias="base", description="Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula.")
     tax_flag_code: Optional[str] = Field(default=None, alias="taxFlagCode", description="Código que indica la naturaleza del impuesto. (T)raslado o (R)etención.")
 
     model_config = ConfigDict(populate_by_name=True)
