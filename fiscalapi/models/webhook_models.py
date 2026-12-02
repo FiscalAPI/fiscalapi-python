@@ -43,6 +43,15 @@ class WebhookEventTypes:
     DOWNLOAD_RULE_SUSPENDED: Final = "download_rule.suspended"
     """La regla de descarga masiva quedó suspendida (``2`` → ``4``)."""
 
+    CREDIT_BALANCE_LOW: Final = "credit_balance.low"
+    """El saldo de un tipo de crédito bajó al nivel ``low``; el tipo está en ``data.credit_type``."""
+
+    CREDIT_BALANCE_CRITICAL: Final = "credit_balance.critical"
+    """El saldo de un tipo de crédito llegó al nivel ``critical``; el tipo está en ``data.credit_type``."""
+
+    CREDIT_BALANCE_DEPLETED: Final = "credit_balance.depleted"
+    """El saldo de un tipo de crédito se agotó (``depleted``); el tipo está en ``data.credit_type``."""
+
     WEBHOOK_TEST: Final = "webhook.test"
     """Prueba de un webhook: no se suscribe; llega solo al pulsar "Enviar prueba"
     (``POST /api/v4/webhooks/{id}/test``), y solo a ese webhook. Su ``related_object`` es el webhook mismo
@@ -53,7 +62,7 @@ class WebhookRelatedObject(BaseModel):
     """El recurso al que se refiere un ``WebhookEvent``."""
 
     id: Optional[str] = Field(default=None, alias="id", description="Id del recurso: el que reciben los get_by_id de los servicios del SDK.")
-    type: Optional[str] = Field(default=None, alias="type", description="Tipo de recurso: invoice, download_request, download_rule o webhook (el de WebhookEventTypes.WEBHOOK_TEST); el conjunto puede crecer.")
+    type: Optional[str] = Field(default=None, alias="type", description="Tipo de recurso: invoice, download_request, download_rule, person o webhook (el de WebhookEventTypes.WEBHOOK_TEST); el conjunto puede crecer.")
     url: Optional[str] = Field(default=None, alias="url", description="Ruta relativa del GET v4 del recurso (por ejemplo /api/v4/invoices/{id}), sin host: el mismo evento es idéntico en pruebas y en producción. Para leer el recurso use su servicio con id.")
 
     model_config = ConfigDict(populate_by_name=True)
@@ -66,6 +75,7 @@ class WebhookEventData(BaseModel):
     status: Optional[str] = Field(default=None, alias="status", description="Estado al que llegó el recurso, con los códigos públicos de la API v4 (factura V, C, X; solicitud de descarga 1, 2, 3, -1; regla de descarga 1..4, -1); None si el tipo de evento no lo lleva.")
     previous_status: Optional[str] = Field(default=None, alias="previousStatus", description="Estado del que salió el recurso, con los mismos códigos que status; None si no aplica.")
     reason: Optional[str] = Field(default=None, alias="reason", description="Motivo de la transición. Todo evento lo trae; es None salvo en invoice.cancellation_rejected, donde dice por qué no procedió la cancelación (rejectedByRecipient, expired, notRequested o notCancelable). Es texto libre: pueden aparecer valores nuevos.")
+    credit_type: Optional[str] = Field(default=None, alias="creditType", description="Código del tipo de crédito (stamp, validation, ticket) en los eventos credit_balance.*; None en los demás.")
 
     model_config = ConfigDict(populate_by_name=True)
 
