@@ -1,0 +1,34 @@
+{
+  "data": {
+    "consecutive": 149234,
+    "fromPerson": {
+      "tin": "FAP240304AU3",
+      "legalName": "FISCAL API",
+      "tenantId": "1",
+      "id": "1",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": "2026-12-12T08:24:05.522"
+    },
+    "toPerson": {
+      "tin": "XAXX010101000",
+      "legalName": "Persona 902f5282",
+      "tenantId": "rl-test-be017-tenant0000000000000000",
+      "id": "902f5282-33e2-00a1-5384-c98acd2fb6be",
+      "createdAt": "2026-12-10T09:40:21.959",
+      "updatedAt": "2026-12-10T09:40:21.959"
+    },
+    "amount": 1,
+    "transactionType": 1,
+    "transactionStatus": 1,
+    "referenceId": "rl-test-be22",
+    "comments": null,
+    "creditType": 1,
+    "id": "rl-test-be22-stamptransaction0000000",
+    "createdAt": "2026-12-12T10:36:49.591",
+    "updatedAt": "2026-12-12T10:36:49.591"
+  },
+  "succeeded": true,
+  "message": "",
+  "details": "",
+  "httpStatusCode": 200
+}

@@ -1,0 +1,68 @@
+{
+  "data": {
+    "consecutive": 996,
+    "satRequestId": "5c1e7a52-0000-4000-8000-0000000000be",
+    "downloadRuleId": "rl-test-be22-downloadrule00000000000",
+    "downloadType": {
+      "description": "Emitidos",
+      "id": "Emitidos",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "downloadRequestType": {
+      "description": "Manual",
+      "id": "Manual",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "recipientTin": null,
+    "issuerTin": null,
+    "requesterTin": "XAXX010101000",
+    "startDate": "2026-12-10T18:00:00.000",
+    "endDate": "2026-12-11T18:00:00.000",
+    "invoiceUuid": null,
+    "satQueryType": {
+      "description": "Metadatos",
+      "id": "Metadata",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "satInvoiceType": null,
+    "satInvoiceStatus": {
+      "description": "Vigente",
+      "id": "Vigente",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "satInvoiceComplement": null,
+    "satRequestStatus": {
+      "description": "Desconocido",
+      "id": "0",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "satStatusCode": null,
+    "satMessage": null,
+    "downloadRequestStatus": {
+      "description": "Esperando SAT",
+      "id": "1",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "lastAttemptDate": null,
+    "invoiceCount": 0,
+    "packageIds": [],
+    "isReadyToDownload": false,
+    "reSubmissionCount": 0,
+    "retriesCount": 0,
+    "timeOffsetSeconds": 0,
+    "tenantId": "rl-test-be017-tenant0000000000000000",
+    "id": "rl-test-be22-downloadrequest00000000",
+    "createdAt": "2026-12-12T10:16:50.828",
+    "updatedAt": "2026-12-12T10:16:50.828"
+  },
+  "succeeded": true,
+  "message": "",
+  "details": "",
+  "httpStatusCode": 200
+}

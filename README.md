@@ -566,11 +566,13 @@ Requiere la **e.firma (FIEL)** del contribuyente, no el CSD de timbrado, y que e
 ```python
 from fiscalapi.models import SignManifestRequest
 
-api_response = client.manifests.sign(SignManifestRequest(
+request = SignManifestRequest(
     base64_cer="<FIEL_CER_BASE64>",
     base64_key="<FIEL_KEY_BASE64>",
     password="<FIEL_PASSWORD>",
-))
+)
+
+api_response = client.manifests.sign(request)
 
 if api_response.succeeded:
     print(api_response.data.file_name)       # EKU9003173C9.pdf
@@ -579,6 +581,12 @@ if api_response.succeeded:
 ```
 
 Tras una firma exitosa, todas las personas del tenant con el RFC del certificado quedan con `manifest_status_id` en `Signed`; `client.people.get_by_id(...)` lo refleja.
+
+Para reintentar la firma sin firmar dos veces, pasa una `idempotency_key` propia (hasta 64 caracteres). El SDK la envía como header `Idempotency-Key`; repetir la misma llave de idempotencia con la misma petición en 24 h devuelve la respuesta original, también si fue un error. Para reenviar después de un error, usa una llave nueva:
+
+```python
+api_response = client.manifests.sign(request, idempotency_key="550e8400-e29b-41d4-a716-446655440000")
+```
 
 ### 12. Recibir webhooks
 

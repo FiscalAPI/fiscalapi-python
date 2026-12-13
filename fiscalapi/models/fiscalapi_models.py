@@ -22,6 +22,7 @@ class ProductTax(BaseDto):
     
     tax_type_id: Optional[str] = Field(default=None, alias="taxTypeId", description="Tipo factor: clave del catálogo c_TipoFactor del SAT (\"Tasa\", \"Cuota\" o \"Exento\"). La valida el API.")
     tax_type: Optional[CatalogDto] = Field(default=None, alias="taxType",  description="Tipo de impuesto expandido")
+    tenant_id: Optional[str] = Field(default=None, alias="tenantId", description="ID del tenant al que pertenece el impuesto del producto. Solo lectura.")
     
     
     model_config = ConfigDict(populate_by_name=True)
@@ -41,6 +42,7 @@ class Product(BaseDto):
     sat_product_code: Optional[CatalogDto] = Field(default=None, alias="satProductCode", description="Código de producto SAT expandido")
     
     product_taxes: Optional[list[ProductTax]] = Field(default=None, alias="productTaxes", description="Impuestos del producto")
+    tenant_id: Optional[str] = Field(default=None, alias="tenantId", description="ID del tenant al que pertenece el producto. Solo lectura.")
     
     
     
@@ -263,8 +265,9 @@ class ItemTax(BaseDto):
     tax_code: Optional[str] = Field(default=None, alias="taxCode", description="Código del impuesto.")
     tax_type_code: Optional[str] = Field(default=None, alias="taxTypeCode", description="Tipo de factor.")
     tax_rate: Optional[Decimal] = Field(default=None, alias="taxRate", description="Tasa del impuesto.")
-    base: Optional[Decimal] = Field(default=None, alias="base", description="Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula.")
+    base: Optional[Decimal] = Field(default=None, alias="base", description="Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula. En la respuesta de get_by_id con details=True y de create, la base con la que se timbró el traslado o la retención, en la moneda de la factura.")
     tax_flag_code: Optional[str] = Field(default=None, alias="taxFlagCode", description="Código que indica la naturaleza del impuesto. (T)raslado o (R)etención.")
+    amount: Optional[Decimal] = Field(default=None, alias="amount", description="Importe del traslado o la retención tal como se timbró, en la moneda de la factura. Llega en get_by_id con details=True y en la respuesta de create; al crear no se envía. Solo lectura.")
 
     model_config = ConfigDict(populate_by_name=True)
 
@@ -316,6 +319,7 @@ class InvoiceItem(BaseDto):
     description: Optional[str] = Field(default=None, alias="description", description="Descripción del producto o servicio.")
     unit_price: Optional[Decimal] = Field(default=None, alias="unitPrice", description="Precio unitario del producto o servicio.")
     discount: Optional[Decimal] = Field(default=None, alias="discount", description="Cantidad monetaria del descuento aplicado.")
+    amount: Optional[Decimal] = Field(default=None, alias="amount", description="Importe del concepto tal como se timbró, en la moneda de la factura. Llega en get_by_id con details=True y en la respuesta de create; al crear no se envía. Solo lectura.")
     tax_object_code: Optional[str] = Field(default=None, alias="taxObjectCode", description="Código SAT de obligaciones de impuesto.")
     item_taxes: Optional[list[ItemTax]] = Field(default=None, alias="itemTaxes", description="Impuestos aplicables al producto o servicio.")
     on_behalf_of: Optional[ItemOnBehalfOf] = Field(default=None, alias="onBehalfOf", description="Información de cuenta de terceros.")
@@ -608,9 +612,17 @@ class Invoice(BaseDto):
     subtotal: Optional[Decimal] = Field(default=None, alias="subtotal", description="Subtotal de la factura.")
     discount: Optional[Decimal] = Field(default=None, alias="discount", description="Descuento aplicado.")
     total: Optional[Decimal] = Field(default=None, alias="total", description="Total de la factura.")
+    total_transferred_taxes: Optional[Decimal] = Field(default=None, alias="totalTransferredTaxes", description="Total de traslados en la moneda de la factura, con los impuestos locales; 0 en pagos (P) y nómina (N). Llega en get_by_id (con o sin details) y en la respuesta de create. Solo lectura.")
+    total_withheld_taxes: Optional[Decimal] = Field(default=None, alias="totalWithheldTaxes", description="Total de retenciones en la moneda de la factura, con los impuestos locales; 0 en pagos (P) y nómina (N). Llega en get_by_id (con o sin details) y en la respuesta de create. Solo lectura.")
+    total_federal_transferred_taxes: Optional[Decimal] = Field(default=None, alias="totalFederalTransferredTaxes", description="Parte federal de total_transferred_taxes. Solo con get_by_id con details=True; None sin details y en la respuesta de create. Solo lectura.")
+    total_federal_withheld_taxes: Optional[Decimal] = Field(default=None, alias="totalFederalWithheldTaxes", description="Parte federal de total_withheld_taxes. Solo con get_by_id con details=True; None sin details y en la respuesta de create. Solo lectura.")
+    total_local_transferred_taxes: Optional[Decimal] = Field(default=None, alias="totalLocalTransferredTaxes", description="Parte local (complemento de impuestos locales) de total_transferred_taxes. Solo con get_by_id con details=True; None sin details y en la respuesta de create. Solo lectura.")
+    total_local_withheld_taxes: Optional[Decimal] = Field(default=None, alias="totalLocalWithheldTaxes", description="Parte local (complemento de impuestos locales) de total_withheld_taxes. Solo con get_by_id con details=True; None sin details y en la respuesta de create. Solo lectura.")
+    local_taxes: Optional[list[LocalTax]] = Field(default=None, alias="localTaxes", description="Impuestos locales timbrados (tax_rate en porcentaje: 0.20 es 0.20 %; tax_flag_code T o R). Solo con get_by_id con details=True, vacía si la factura no tiene el complemento; None sin details y en la respuesta de create. Solo lectura.")
     uuid: Optional[str] = Field(default=None, alias="uuid", description="UUID de la factura (folio fiscal).")
     status: Optional[CatalogDto] = Field(default=None, alias="status", description="Estatus de la factura.")
     responses: Optional[list[InvoiceResponse]] = Field(default=None, alias="responses", description="Respuestas del SAT.")
+    tenant_id: Optional[str] = Field(default=None, alias="tenantId", description="ID del tenant al que pertenece la factura. Solo lectura.")
 
     # Legacy field for backward compatibility
     payments: Optional[list[InvoicePayment]] = Field(default=None, alias="payments", description="[Deprecado] Use complement.payment en su lugar.")
@@ -753,6 +765,7 @@ class DownloadRule(BaseDto):
     # Vigente, Cancelado
     sat_invoice_status_id: Optional[str] = Field(default=None, alias="satInvoiceStatusId", description="Estado del comprobante SAT (Vigente, Cancelado).")
     sat_invoice_status: Optional[CatalogDto] = Field(default=None, alias="satInvoiceStatus", description="Estado del comprobante SAT.")
+    tenant_id: Optional[str] = Field(default=None, alias="tenantId", description="ID del tenant al que pertenece la regla de descarga. Solo lectura.")
 
     model_config = ConfigDict(
         populate_by_name=True
@@ -807,6 +820,7 @@ class DownloadRequest(BaseDto):
     package_ids: Optional[list[str]] = Field(default_factory=list, alias="packageIds", description="Lista de IDs de paquetes disponibles para descarga cuando la solicitud ha terminado.")
     is_ready_to_download: Optional[bool] = Field(default=None, alias="isReadyToDownload", description="Indica si la solicitud está lista para descarga, se vuelve verdadero cuando la solicitud ha terminado y los paquetes están disponibles.")
     retries_count: Optional[int] = Field(default=None, alias="retriesCount", description="Número total de reintentos realizados para esta solicitud a través de todas las re-presentaciones.")
+    tenant_id: Optional[str] = Field(default=None, alias="tenantId", description="ID del tenant al que pertenece la solicitud de descarga. Solo lectura.")
 
     model_config = ConfigDict(populate_by_name=True)
 
@@ -1088,6 +1102,7 @@ class UserLookupDto(BaseDto):
     """Lookup DTO for user/person references in stamp transactions."""
     tin: Optional[str] = Field(default=None, alias="tin", description="RFC del usuario.")
     legal_name: Optional[str] = Field(default=None, alias="legalName", description="Razón social del usuario.")
+    tenant_id: Optional[str] = Field(default=None, alias="tenantId", description="ID del tenant al que pertenece la persona. Solo lectura.")
 
     model_config = ConfigDict(populate_by_name=True)
 

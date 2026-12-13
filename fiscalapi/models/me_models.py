@@ -64,6 +64,8 @@ class MeInfo(BaseModel):
     tin: Optional[str] = Field(default=None, alias="tin", description="RFC.")
     email: Optional[str] = Field(default=None, alias="email", description="Correo.")
     tenant_id: Optional[str] = Field(default=None, alias="tenantId", description="Tenant de la persona (el del header X-TENANT-KEY).")
+    tenant_name: Optional[str] = Field(default=None, alias="tenantName", description="Nombre del tenant; al suplantar, el del tenant suplantado.")
+    owner_name: Optional[str] = Field(default=None, alias="ownerName", description="Nombre o razón social del owner del tenant; None si no tiene owner.")
     environment: Optional[str] = Field(default=None, alias="environment", description="Ambiente que responde: Development, Test o Production.")
     is_owner: Optional[bool] = Field(default=None, alias="isOwner", description="True si la persona es el owner del tenant (el mismo valor que features.is_owner).")
     features: Optional[PersonFeatures] = Field(default=None, alias="features", description="Lo que la persona puede hacer: roles, permisos concedidos y negados, features del tenant y suscripción.")

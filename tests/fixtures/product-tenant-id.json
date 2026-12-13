@@ -1,0 +1,63 @@
+{
+  "data": {
+    "description": "rl-test-be22",
+    "unitPrice": 10.000000,
+    "satUnitMeasurementId": "H87",
+    "satUnitMeasurement": {
+      "id": "H87",
+      "description": "Pieza",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "satTaxObjectId": "02",
+    "satTaxObject": {
+      "id": "02",
+      "description": "Sí objeto de impuesto.",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "satProductCodeId": "01010101",
+    "satProductCode": {
+      "id": "01010101",
+      "description": "No existe en el catálogo",
+      "createdAt": "2025-01-07T15:05:51.880",
+      "updatedAt": null
+    },
+    "productTaxes": [
+      {
+        "productId": "rl-test-be22-product0000000000000000",
+        "tax": {
+          "id": "002",
+          "description": "IVA: Impuesto al valor agregado",
+          "createdAt": "2024-08-10T15:46:30.373",
+          "updatedAt": null
+        },
+        "rate": 0.160000,
+        "taxFlag": {
+          "id": "T",
+          "description": "TRASLADO",
+          "createdAt": "2024-08-10T15:46:30.373",
+          "updatedAt": null
+        },
+        "taxType": {
+          "id": "Tasa",
+          "description": "TASA",
+          "createdAt": "2024-08-10T15:46:30.373",
+          "updatedAt": null
+        },
+        "tenantId": "rl-test-be017-tenant0000000000000000",
+        "id": "rl-test-be22-producttax0000000000000",
+        "createdAt": "2026-12-12T10:16:50.828",
+        "updatedAt": "2026-12-12T10:16:50.828"
+      }
+    ],
+    "tenantId": "rl-test-be017-tenant0000000000000000",
+    "id": "rl-test-be22-product0000000000000000",
+    "createdAt": "2026-12-12T10:16:50.828",
+    "updatedAt": "2026-12-12T10:16:50.828"
+  },
+  "succeeded": true,
+  "message": "",
+  "details": "",
+  "httpStatusCode": 200
+}
