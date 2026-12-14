@@ -1,0 +1,56 @@
+{
+  "data": {
+    "versionCode": "4.0",
+    "series": null,
+    "number": "BE22",
+    "date": "2026-12-12T10:16:50.182",
+    "paymentFormCode": null,
+    "paymentConditions": null,
+    "subtotal": 100.000000,
+    "discount": 0.000000,
+    "currencyCode": "MXN",
+    "exchangeRate": 1.000000,
+    "total": 116.000000,
+    "totalTransferredTaxes": 0.000000,
+    "totalWithheldTaxes": 0.000000,
+    "typeCode": "I",
+    "exportCode": null,
+    "uuid": null,
+    "consecutive": 0,
+    "status": {
+      "id": "V",
+      "description": "Vigente",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "paymentMethodCode": null,
+    "expeditionZipCode": null,
+    "issuer": {
+      "id": null,
+      "tin": "EKU9003173C9",
+      "legalName": "Emisor BE-22",
+      "taxRegimeCode": null
+    },
+    "recipient": {
+      "id": null,
+      "tin": "XAXX010101000",
+      "legalName": "Receptor BE-22",
+      "zipCode": null,
+      "taxRegimeCode": null,
+      "cfdiUseCode": null,
+      "email": null
+    },
+    "globalInformation": null,
+    "items": [],
+    "responses": [],
+    "metadata": {},
+    "tenantId": "rl-test-be017-tenant0000000000000000",
+    "id": "rl-test-be22-invoice0000000000000000",
+    "createdAt": "2026-12-12T10:16:50.828",
+    "updatedAt": "2026-12-12T10:16:50.828"
+  },
+  "succeeded": true,
+  "message": "",
+  "details": "",
+  "httpStatusCode": 200
+}

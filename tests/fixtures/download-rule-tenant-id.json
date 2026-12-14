@@ -1,0 +1,72 @@
+{
+  "data": {
+    "person": {
+      "legalName": "Persona 902f5282",
+      "email": "be017.member@fiscalapi.com",
+      "phoneNumber": null,
+      "validTo": null,
+      "satTaxRegimeId": "616",
+      "satTaxRegime": null,
+      "satCfdiUseId": "S01",
+      "satCfdiUse": null,
+      "userTypeId": "T",
+      "userType": null,
+      "manifestStatusId": "NotInvited",
+      "manifestStatus": null,
+      "tin": "XAXX010101000",
+      "zipCode": "01000",
+      "base64Photo": null,
+      "taxPassword": null,
+      "curp": null,
+      "countryId": null,
+      "country": null,
+      "foreignTin": null,
+      "availableBalance": 0,
+      "committedBalance": 0,
+      "availableValidationBalance": 0,
+      "balances": [],
+      "tenantId": "rl-test-be017-tenant0000000000000000",
+      "isOwner": true,
+      "loginEnabled": true,
+      "id": "902f5282-33e2-00a1-5384-c98acd2fb6be",
+      "createdAt": "2026-12-10T09:40:21.959",
+      "updatedAt": "2026-12-10T09:40:21.959"
+    },
+    "tin": null,
+    "description": "rl-test-be22",
+    "comments": null,
+    "downloadRuleStatus": {
+      "description": "Aprobada",
+      "id": "2",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "satQueryType": {
+      "description": "Metadatos",
+      "id": "Metadata",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "downloadType": {
+      "description": "Emitidos",
+      "id": "Emitidos",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "satInvoiceStatus": {
+      "description": "Vigente",
+      "id": "Vigente",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "isTest": false,
+    "tenantId": "rl-test-be017-tenant0000000000000000",
+    "id": "rl-test-be22-downloadrule00000000000",
+    "createdAt": "2026-12-12T10:16:50.828",
+    "updatedAt": "2026-12-12T10:16:50.828"
+  },
+  "succeeded": true,
+  "message": "",
+  "details": "",
+  "httpStatusCode": 200
+}

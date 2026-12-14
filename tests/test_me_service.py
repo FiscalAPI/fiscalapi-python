@@ -13,6 +13,8 @@ ME_RESPONSE = {
         "tin": "FUNK671228PH6",
         "email": "persona@example.com",
         "tenantId": "102e5f13-e114-41dd-bea7-507fce177281",
+        "tenantName": "Tenant de pruebas",
+        "ownerName": "KARLA FUENTE NOLASCO",
         "environment": "Test",
         "isOwner": True,
         "features": {
@@ -60,6 +62,8 @@ def test_me_get_deserializa_la_persona_sus_features_y_sus_saldos(client, fake_ap
     assert info.tin == "FUNK671228PH6"
     assert info.email == "persona@example.com"
     assert info.tenant_id == "102e5f13-e114-41dd-bea7-507fce177281"
+    assert info.tenant_name == "Tenant de pruebas"
+    assert info.owner_name == "KARLA FUENTE NOLASCO"
     assert info.environment == "Test"
     assert info.is_owner is True
 
@@ -77,6 +81,16 @@ def test_me_get_deserializa_la_persona_sus_features_y_sus_saldos(client, fake_ap
     assert (seat.feature_code, seat.units, seat.status) == ("descarga_cfdi", 1, "Active")
 
     assert info.balances == [CreditBalance(credit_type=1, available=7), CreditBalance(credit_type=2, available=3)]
+
+
+def test_me_get_lee_el_nombre_del_tenant_y_del_owner_de_la_respuesta_real(client, fake_api, api_json):
+    fake_api.respond_with(api_json("me-context.json"))
+
+    info = client.me.get().data
+
+    assert info.tenant_id == "3f1c2a7e-5b4d-4e6f-9a8b-0c1d2e3f4a5b"
+    assert info.tenant_name == "ESCUELA KEMPER URGATE"
+    assert info.owner_name == "ESCUELA KEMPER URGATE"
 
 
 def test_el_cliente_expone_el_servicio_me(client):
