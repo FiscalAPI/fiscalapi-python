@@ -102,6 +102,15 @@ def test_delete_pide_el_borrado_de_la_ruta(client, fake_api):
     assert response.data is True
 
 
+def test_get_by_id_y_delete_escapan_el_id_para_no_salir_de_la_ruta_de_reglas(client, fake_api):
+    fake_api.respond_with(_envelope(RULE_JSON))
+    client.report_rules.get_by_id("../apikeys/abc")
+    fake_api.respond_with(_envelope(True))
+    client.report_rules.delete("../apikeys/abc")
+
+    assert [request["url"] for request in fake_api.requests] == [f"{BASE_URL}/reportrules/..%2Fapikeys%2Fabc"] * 2
+
+
 @pytest.mark.parametrize("report_rule_id", ["", " "])
 def test_by_id_calls_rechazan_un_id_vacio_sin_llamar_a_la_api(client, fake_api, report_rule_id):
     for call in (client.report_rules.get_by_id, client.report_rules.delete):

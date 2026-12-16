@@ -1,3 +1,5 @@
+from urllib.parse import quote
+
 from fiscalapi.models.common_models import ApiResponse
 from fiscalapi.models.fiscalapi_models import ReportRule
 from fiscalapi.services.base_service import BaseService
@@ -28,7 +30,7 @@ class ReportRuleService(BaseService):
             ValueError: Si report_rule_id está vacío.
         """
         self._ensure_report_rule_id(report_rule_id)
-        endpoint = f"reportrules/{report_rule_id}"
+        endpoint = self._report_rule_endpoint(report_rule_id)
         return self.send_request("GET", endpoint, ReportRule)
 
     def create(self, report_rule: ReportRule) -> ApiResponse[str]:
@@ -60,7 +62,7 @@ class ReportRuleService(BaseService):
         """
         self._ensure_report_rule_id(report_rule_id)
         self._ensure_report_rule(report_rule)
-        endpoint = f"reportrules/{report_rule_id}"
+        endpoint = self._report_rule_endpoint(report_rule_id)
         body = report_rule.model_copy(update={"id": report_rule_id})
         return self.send_request("PUT", endpoint, bool, payload=body)
 
@@ -76,8 +78,13 @@ class ReportRuleService(BaseService):
             ValueError: Si report_rule_id está vacío.
         """
         self._ensure_report_rule_id(report_rule_id)
-        endpoint = f"reportrules/{report_rule_id}"
+        endpoint = self._report_rule_endpoint(report_rule_id)
         return self.send_request("DELETE", endpoint, bool)
+
+    @staticmethod
+    def _report_rule_endpoint(report_rule_id: str) -> str:
+        """Escapa el id para que un "/" o ".." no saque la petición del recurso: requests normaliza "../"."""
+        return f"reportrules/{quote(str(report_rule_id), safe='')}"
 
     @staticmethod
     def _ensure_report_rule_id(report_rule_id: str) -> None:
