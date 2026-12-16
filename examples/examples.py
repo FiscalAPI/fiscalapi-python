@@ -1,6 +1,7 @@
 from datetime import datetime
 from fiscalapi.models.common_models import FiscalApiSettings
 from fiscalapi.services.fiscalapi_client import FiscalApiClient
+from fiscalapi import ReportRule
 
 def main ():
     
