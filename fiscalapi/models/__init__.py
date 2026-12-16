@@ -157,6 +157,9 @@ from .fiscalapi_models import (
     DownloadRule,
     DownloadRequest,
     MetadataItem,
+    # Report models
+    ReportRule,
+    Report,
     # XML models
     XmlGlobalInformation,
     XmlIssuer,
@@ -285,6 +288,9 @@ __all__ = [
     "DownloadRule",
     "DownloadRequest",
     "MetadataItem",
+    # Report models
+    "ReportRule",
+    "Report",
     # XML models
     "XmlGlobalInformation",
     "XmlIssuer",

@@ -14,6 +14,8 @@ from .manifest_service import ManifestService
 from .me_service import MeService
 from .people_service import PeopleService
 from .product_service import ProductService
+from .report_rule_service import ReportRuleService
+from .report_service import ReportService
 from .sat_validation_service import SatValidationService
 from .stamp_service import StampService
 from .tax_file_service import TaxFileService
@@ -34,6 +36,8 @@ __all__ = [
     "MeService",
     "PeopleService",
     "ProductService",
+    "ReportRuleService",
+    "ReportService",
     "SatValidationService",
     "StampService",
     "TaxFileService",
