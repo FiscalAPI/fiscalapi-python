@@ -1431,6 +1431,51 @@ def main ():
     # print(api_response)
         
     # ========================================
+    # Reglas de reporte
+    # ========================================
+
+    # Listar reglas de reporte (sin paginar)
+    # api_response = client.report_rules.get_list()
+    # print(api_response)
+
+    # Obtener regla de reporte por id
+    # api_response = client.report_rules.get_by_id("38b64b6d-1066-4db6-a08e-1e268cbf49c1")
+    # print(api_response)
+
+    # Crear regla de reporte para el RFC emisor; los ids de reporte son opcionales
+    # request = ReportRule(
+    #     tin="EKU9003173C9",
+    #     base64_logo="<imagen PNG o JPEG en base64, máximo 1 MB>",
+    #     band_color="#E01B84",
+    #     font_color="#FFFFFF",
+    # )
+    # api_response = client.report_rules.create(request)
+    # print(api_response)
+
+    # Actualizar regla de reporte: el id va en la ruta y el cuerpo lo reemplaza completo
+    # request = ReportRule(
+    #     tin="EKU9003173C9",
+    #     base64_logo="<imagen PNG o JPEG en base64, máximo 1 MB>",
+    #     band_color="#1B3A5C",
+    #     font_color="#FFFFFF",
+    #     income_report_id="SYS-REPORT-0001",
+    #     credit_note_report_id="SYS-REPORT-0002",
+    #     payment_report_id="SYS-REPORT-0003",
+    #     payroll_report_id="SYS-REPORT-0004",
+    #     transportation_report_id="SYS-REPORT-0005",
+    # )
+    # api_response = client.report_rules.update("38b64b6d-1066-4db6-a08e-1e268cbf49c1", request)
+    # print(api_response)
+
+    # Eliminar regla de reporte
+    # api_response = client.report_rules.delete("38b64b6d-1066-4db6-a08e-1e268cbf49c1")
+    # print(api_response)
+
+    # Listar reportes disponibles para las reglas (sistema y personalizados)
+    # api_response = client.reports.get_list()
+    # print(api_response)
+
+    # ========================================
     # Solicitudes de descarga 
     # ========================================
     

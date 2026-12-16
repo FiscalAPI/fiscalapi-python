@@ -175,6 +175,9 @@ from .models.fiscalapi_models import (
     DownloadRule,
     DownloadRequest,
     MetadataItem,
+    # Report models
+    ReportRule,
+    Report,
     # XML models
     XmlGlobalInformation,
     XmlIssuer,
@@ -203,6 +206,8 @@ from .services.catalog_service import CatalogService
 from .services.download_catalog_service import DownloadCatalogService
 from .services.download_request_service import DownloadRequestService
 from .services.download_rule_service import DownloadRuleService
+from .services.report_rule_service import ReportRuleService
+from .services.report_service import ReportService
 from .services.employee_service import EmployeeService
 from .services.employer_service import EmployerService
 from .services.invoice_service import InvoiceService
@@ -329,6 +334,9 @@ __all__ = [
     "DownloadRule",
     "DownloadRequest",
     "MetadataItem",
+    # Report models
+    "ReportRule",
+    "Report",
     # XML models
     "XmlGlobalInformation",
     "XmlIssuer",
@@ -390,6 +398,8 @@ __all__ = [
     "DownloadCatalogService",
     "DownloadRequestService",
     "DownloadRuleService",
+    "ReportRuleService",
+    "ReportService",
     "EmployeeService",
     "EmployerService",
     "InvoiceService",

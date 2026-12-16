@@ -13,6 +13,8 @@ from fiscalapi.services.stamp_service import StampService
 from fiscalapi.services.manifest_service import ManifestService
 from fiscalapi.services.ticket_service import TicketService
 from fiscalapi.services.me_service import MeService
+from fiscalapi.services.report_rule_service import ReportRuleService
+from fiscalapi.services.report_service import ReportService
 
 
 
@@ -33,4 +35,6 @@ class FiscalApiClient:
         self.manifests = ManifestService(settings)
         self.tickets = TicketService(settings)
         self.me = MeService(settings)
+        self.report_rules = ReportRuleService(settings)
+        self.reports = ReportService(settings)
         self.settings = settings

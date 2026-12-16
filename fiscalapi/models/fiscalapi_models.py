@@ -1133,3 +1133,30 @@ class StampTransactionParams(BaseModel):
     credit_type: CreditType = Field(default=CreditType.STAMP, alias="creditType", description="Tipo de crédito a transferir: STAMP (timbres, por defecto), VALIDATION (créditos de validación SAT) o TICKET (créditos de ticket).")
 
     model_config = ConfigDict(populate_by_name=True)
+
+# Report Rule Models
+
+class ReportRule(BaseDto):
+    """Regla de reporte: el logo, los colores y los reportes con que se genera el PDF de los CFDI de un RFC emisor."""
+
+    tin: Optional[str] = Field(default=None, description="RFC del emisor cuyos PDF usan la regla. Sin RFC, la regla es la general de la cuenta.")
+    base64_logo: Optional[str] = Field(default=None, alias="base64Logo", description="Logo del PDF: imagen PNG o JPEG en base64, sin el prefijo data:, de máximo 1 MB.")
+    band_color: Optional[str] = Field(default=None, alias="bandColor", description="Color de las bandas del PDF, en formato #RRGGBB.")
+    font_color: Optional[str] = Field(default=None, alias="fontColor", description="Color del texto sobre las bandas del PDF, en formato #RRGGBB.")
+    income_report_id: Optional[str] = Field(default=None, alias="incomeReportId", description="Id del reporte de los CFDI de ingreso (I). Opcional al crear: sin él se usa el reporte del sistema.")
+    credit_note_report_id: Optional[str] = Field(default=None, alias="creditNoteReportId", description="Id del reporte de los CFDI de egreso (E). Opcional al crear: sin él se usa el reporte del sistema.")
+    payment_report_id: Optional[str] = Field(default=None, alias="paymentReportId", description="Id del reporte de los CFDI de pago (P). Opcional al crear: sin él se usa el reporte del sistema.")
+    payroll_report_id: Optional[str] = Field(default=None, alias="payrollReportId", description="Id del reporte de los CFDI de nómina (N). Opcional al crear: sin él se usa el reporte del sistema.")
+    transportation_report_id: Optional[str] = Field(default=None, alias="transportationReportId", description="Id del reporte de los CFDI de traslado (T). Opcional al crear: sin él se usa el reporte del sistema.")
+    tenant_id: Optional[str] = Field(default=None, alias="tenantId", description="ID del tenant al que pertenece la regla de reporte. Solo lectura.")
+
+    model_config = ConfigDict(populate_by_name=True)
+
+
+class Report(BaseDto):
+    """Reporte que puede usar una regla de reporte en sus campos de id de reporte."""
+
+    description: Optional[str] = Field(default=None, description="Descripción del reporte.")
+    category: Optional[str] = Field(default=None, description="System: reporte del sistema, disponible en todos los tenants. Custom: reporte personalizado del tenant.")
+
+    model_config = ConfigDict(populate_by_name=True)

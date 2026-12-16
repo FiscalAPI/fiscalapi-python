@@ -2,6 +2,13 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.486] - 2026-12-16
+
+### Agregado
+
+- `client.report_rules`: `ReportRuleService` con `get_list()`, `get_by_id(id)`, `create(request)` (devuelve el id de la regla), `update(id, request)` y `delete(id)`. El modelo `ReportRule` trae el RFC (`tin`), `base64_logo`, `band_color`, `font_color` y los cinco ids de reporte (`income_report_id`, `credit_note_report_id`, `payment_report_id`, `payroll_report_id`, `transportation_report_id`); en el alta, los ids que faltan usan el reporte del sistema de su tipo. `tenant_id` es de solo lectura.
+- `client.reports.get_list()`: los reportes que pueden usar las reglas, primero los del sistema y después los personalizados de la cuenta (`Report` con `description` y `category`).
+
 ## [4.0.484] - 2026-12-10
 
 ### Agregado
