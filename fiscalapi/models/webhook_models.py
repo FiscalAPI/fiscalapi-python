@@ -22,6 +22,8 @@ class WebhookEventTypes:
 
     Los de un cambio de estado nombran el estado al que llegó el recurso. Son una ayuda para comparar
     (``event.type == WebhookEventTypes.INVOICE_CANCELED``): el catálogo puede crecer y un tipo desconocido se ignora.
+    Los ``usage_order.*`` y ``billing_scheme.*`` son de selección explícita: un webhook con ``*`` no los recibe; hay que
+    listarlos en sus eventos.
     """
 
     INVOICE_CANCELLATION_REQUESTED: Final = "invoice.cancellation_requested"
@@ -52,6 +54,28 @@ class WebhookEventTypes:
     CREDIT_BALANCE_DEPLETED: Final = "credit_balance.depleted"
     """El saldo de un tipo de crédito se agotó (``depleted``); el tipo está en ``data.credit_type``."""
 
+    USAGE_ORDER_OPEN: Final = "usage_order.open"
+    """La orden de pago por uso quedó abierta (``open``): nació con cargo o una reversa de su pago la reabrió. El
+    recurso es la orden (``usage_order``). De selección explícita."""
+
+    USAGE_ORDER_PAID: Final = "usage_order.paid"
+    """La orden de pago por uso se pagó (``paid``); ``data.reason`` dice la vía: ``automaticCharge`` o ``checkout``.
+    De selección explícita."""
+
+    USAGE_ORDER_WAIVED: Final = "usage_order.waived"
+    """FiscalAPI condonó la orden de pago por uso (``waived``). De selección explícita."""
+
+    USAGE_ORDER_UNCOLLECTIBLE: Final = "usage_order.uncollectible"
+    """Una disputa perdida dejó la orden de pago por uso sin pagar (``uncollectible``). De selección explícita."""
+
+    BILLING_SCHEME_PAY_AS_YOU_GO: Final = "billing_scheme.pay_as_you_go"
+    """El tenant pasó al esquema de pago por uso (``PayAsYouGo``); ``data.reason`` es ``accepted`` o ``restored``. El
+    recurso es el owner del tenant (``person``). De selección explícita."""
+
+    BILLING_SCHEME_PREPAID: Final = "billing_scheme.prepaid"
+    """El tenant pasó a prepago (``Prepaid``); ``data.reason`` es ``overdue``, ``uncollectible`` o ``ended``. El
+    recurso es el owner del tenant (``person``). De selección explícita."""
+
     WEBHOOK_TEST: Final = "webhook.test"
     """Prueba de un webhook: no se suscribe; llega solo al pulsar "Enviar prueba"
     (``POST /api/v4/webhooks/{id}/test``), y solo a ese webhook. Su ``related_object`` es el webhook mismo
@@ -62,7 +86,7 @@ class WebhookRelatedObject(BaseModel):
     """El recurso al que se refiere un ``WebhookEvent``."""
 
     id: Optional[str] = Field(default=None, alias="id", description="Id del recurso: el que reciben los get_by_id de los servicios del SDK.")
-    type: Optional[str] = Field(default=None, alias="type", description="Tipo de recurso: invoice, download_request, download_rule, person o webhook (el de WebhookEventTypes.WEBHOOK_TEST); el conjunto puede crecer.")
+    type: Optional[str] = Field(default=None, alias="type", description="Tipo de recurso: invoice, download_request, download_rule, person, usage_order (url /api/v4/pay-as-you-go/orders/{id}) o webhook (el de WebhookEventTypes.WEBHOOK_TEST); el conjunto puede crecer.")
     url: Optional[str] = Field(default=None, alias="url", description="Ruta relativa del GET v4 del recurso (por ejemplo /api/v4/invoices/{id}), sin host: el mismo evento es idéntico en pruebas y en producción. Para leer el recurso use su servicio con id.")
 
     model_config = ConfigDict(populate_by_name=True)
@@ -74,7 +98,7 @@ class WebhookEventData(BaseModel):
     related_object: Optional[WebhookRelatedObject] = Field(default=None, alias="relatedObject", description="El recurso que cambió de estado.")
     status: Optional[str] = Field(default=None, alias="status", description="Estado al que llegó el recurso, con los códigos públicos de la API v4 (factura V, C, X; solicitud de descarga 1, 2, 3, -1; regla de descarga 1..4, -1); None si el tipo de evento no lo lleva.")
     previous_status: Optional[str] = Field(default=None, alias="previousStatus", description="Estado del que salió el recurso, con los mismos códigos que status; None si no aplica.")
-    reason: Optional[str] = Field(default=None, alias="reason", description="Motivo de la transición. Todo evento lo trae; es None salvo en invoice.cancellation_rejected, donde dice por qué no procedió la cancelación (rejectedByRecipient, expired, notRequested o notCancelable). Es texto libre: pueden aparecer valores nuevos.")
+    reason: Optional[str] = Field(default=None, alias="reason", description="Motivo de la transición. Todo evento lo trae; es None salvo en invoice.cancellation_rejected, donde dice por qué no procedió la cancelación (rejectedByRecipient, expired, notRequested o notCancelable); en usage_order.paid, donde dice la vía del pago (automaticCharge o checkout), y en billing_scheme.*, donde dice por qué cambió el esquema de cobro (accepted, restored, overdue, uncollectible o ended). Es texto libre: pueden aparecer valores nuevos.")
     credit_type: Optional[str] = Field(default=None, alias="creditType", description="Código del tipo de crédito (stamp, validation, ticket) en los eventos credit_balance.*; None en los demás.")
 
     model_config = ConfigDict(populate_by_name=True)
