@@ -45,6 +45,22 @@ CREDIT_BALANCE_CRITICAL_BODY = (
     '"reason":null,"creditType":"stamp"}}'
 )
 
+# Los sobres del pago por uso: la orden en usage_order.* y el owner del tenant en billing_scheme.*.
+USAGE_ORDER_ID = "7e1d2c3b-0000-4000-8000-0000000000d4"
+PAID_USAGE_ORDER_BODY = (
+    '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"usage_order.paid","createdAt":"2026-10-12T18:47:53Z",'
+    '"personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"7e1d2c3b-0000-4000-8000-0000000000d4",'
+    '"type":"usage_order","url":"/api/v4/pay-as-you-go/orders/7e1d2c3b-0000-4000-8000-0000000000d4"},"status":"paid",'
+    '"previousStatus":"open","reason":"automaticCharge","creditType":null}}'
+)
+
+PREPAID_BILLING_SCHEME_BODY = (
+    '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"billing_scheme.prepaid","createdAt":"2026-10-12T18:47:53Z",'
+    '"personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"4b1c2d3e-0000-4000-8000-000000000002",'
+    '"type":"person","url":"/api/v4/people/4b1c2d3e-0000-4000-8000-000000000002"},"status":"Prepaid",'
+    '"previousStatus":"PayAsYouGo","reason":"overdue","creditType":null}}'
+)
+
 # El sobre de "Enviar prueba" del back (POST /api/v4/webhooks/{id}/test): el recurso es el webhook mismo.
 WEBHOOK_TEST_BODY = (
     '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"webhook.test","createdAt":"2026-10-12T18:47:53Z",'
@@ -94,6 +110,39 @@ def test_a_back_credit_balance_event_reads_its_levels_person_and_credit_type():
     assert event.data.related_object.type == "person"
     assert event.data.related_object.id == CREDIT_BALANCE_OWNER_ID
     assert event.data.related_object.url == "/api/v4/people/" + CREDIT_BALANCE_OWNER_ID
+
+
+def test_a_back_usage_order_event_reads_the_order_its_statuses_and_the_payment_reason():
+    secret = generate_secret()
+    delivery_headers = headers(EVENT_ID, TIMESTAMP, PAID_USAGE_ORDER_BODY, secret)
+
+    event = verify_delivered(delivery_headers, PAID_USAGE_ORDER_BODY, secret)
+
+    assert event.type == WebhookEventTypes.USAGE_ORDER_PAID
+    assert event.person_id == PERSON_ID
+    assert event.data.related_object.id == USAGE_ORDER_ID
+    assert event.data.related_object.type == "usage_order"
+    assert event.data.related_object.url == "/api/v4/pay-as-you-go/orders/" + USAGE_ORDER_ID
+    assert event.data.status == "paid"
+    assert event.data.previous_status == "open"
+    assert event.data.reason == "automaticCharge"
+    assert event.data.credit_type is None
+
+
+def test_a_back_billing_scheme_event_reads_the_owner_the_schemes_and_the_reason():
+    secret = generate_secret()
+    delivery_headers = headers(EVENT_ID, TIMESTAMP, PREPAID_BILLING_SCHEME_BODY, secret)
+
+    event = verify_delivered(delivery_headers, PREPAID_BILLING_SCHEME_BODY, secret)
+
+    assert event.type == WebhookEventTypes.BILLING_SCHEME_PREPAID
+    assert event.person_id == PERSON_ID
+    assert event.data.related_object.id == PERSON_ID
+    assert event.data.related_object.type == "person"
+    assert event.data.related_object.url == "/api/v4/people/" + PERSON_ID
+    assert event.data.status == "Prepaid"
+    assert event.data.previous_status == "PayAsYouGo"
+    assert event.data.reason == "overdue"
 
 
 def test_a_rejected_cancellation_carries_the_reason():
@@ -206,3 +255,9 @@ def test_the_event_type_constants_are_the_types_of_the_back():
     assert WebhookEventTypes.CREDIT_BALANCE_LOW == "credit_balance.low"
     assert WebhookEventTypes.CREDIT_BALANCE_CRITICAL == "credit_balance.critical"
     assert WebhookEventTypes.CREDIT_BALANCE_DEPLETED == "credit_balance.depleted"
+    assert WebhookEventTypes.USAGE_ORDER_OPEN == "usage_order.open"
+    assert WebhookEventTypes.USAGE_ORDER_PAID == "usage_order.paid"
+    assert WebhookEventTypes.USAGE_ORDER_WAIVED == "usage_order.waived"
+    assert WebhookEventTypes.USAGE_ORDER_UNCOLLECTIBLE == "usage_order.uncollectible"
+    assert WebhookEventTypes.BILLING_SCHEME_PAY_AS_YOU_GO == "billing_scheme.pay_as_you_go"
+    assert WebhookEventTypes.BILLING_SCHEME_PREPAID == "billing_scheme.prepaid"

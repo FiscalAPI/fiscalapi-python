@@ -102,6 +102,10 @@ class Person(BaseDto):
     country_id: Optional[str] = Field(default=None, alias="countryId", description="Código del país de residencia para extranjeros (catálogo c_Pais).")
     foreign_tin: Optional[str] = Field(default=None, alias="foreignTin", description="Número de identificación fiscal del extranjero.")
     country: Optional[CatalogDto] = Field(default=None, alias="country", description="País de residencia fiscal expandido (solo lectura).")
+    billing_scheme_id: Optional[str] = Field(default=None, alias="billingSchemeId", description="Clave del esquema de cobro de la persona, por ejemplo \"Prepaid\" o \"PayAsYouGo\" (solo lectura).")
+    billing_scheme: Optional[CatalogDto] = Field(default=None, alias="billingScheme", description="Esquema de cobro expandido (solo lectura).")
+    payment_term_id: Optional[str] = Field(default=None, alias="paymentTermId", description="Clave del plazo de pago de la persona, por ejemplo \"30\"; puede venir None (solo lectura).")
+    payment_term: Optional[CatalogDto] = Field(default=None, alias="paymentTerm", description="Plazo de pago expandido, por ejemplo \"30 días\"; puede venir None (solo lectura).")
 
     model_config = ConfigDict(populate_by_name=True)
 
