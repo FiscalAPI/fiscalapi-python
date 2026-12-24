@@ -248,6 +248,7 @@ def test_the_event_type_constants_are_the_types_of_the_back():
     assert WebhookEventTypes.INVOICE_CANCELLATION_REQUESTED == "invoice.cancellation_requested"
     assert WebhookEventTypes.INVOICE_CANCELED == "invoice.canceled"
     assert WebhookEventTypes.INVOICE_CANCELLATION_REJECTED == "invoice.cancellation_rejected"
+    assert WebhookEventTypes.INVOICE_RECOVERED == "invoice.recovered"
     assert WebhookEventTypes.DOWNLOAD_REQUEST_COMPLETED == "download_request.completed"
     assert WebhookEventTypes.DOWNLOAD_REQUEST_ABANDONED == "download_request.abandoned"
     assert WebhookEventTypes.DOWNLOAD_RULE_SUSPENDED == "download_rule.suspended"
