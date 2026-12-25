@@ -6,7 +6,7 @@ Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a qui
 
 ### Agregado
 
-- Evento de webhook `WebhookEventTypes.INVOICE_RECOVERED` (`invoice.recovered`): Fiscalapi confirmó el timbrado de una factura cuya respuesta pudo no llegar. El recurso es la factura, con `data.status` en `V` y `data.previousStatus` y `data.reason` en `null`. Un webhook suscrito a `*` también lo recibe.
+- Evento de webhook `WebhookEventTypes.INVOICE_RECOVERED` (`invoice.recovered`): Fiscalapi confirmó el timbrado de una factura cuya respuesta pudo no llegar. El recurso es la factura, con `data.status` en `V` y `data.previous_status` y `data.reason` en `None`. Un webhook suscrito a `*` también lo recibe.
 
 ### Comportamiento del API
 
