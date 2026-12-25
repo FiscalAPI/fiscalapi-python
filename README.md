@@ -253,7 +253,7 @@ invoice = Invoice(
 api_response = client.invoices.create(invoice)
 ```
 
-Para reintentar la creación sin duplicar la factura, pasa una `idempotency_key` propia (hasta 64 caracteres). El SDK la envía como header `Idempotency-Key`; repetir la misma llave de idempotencia con la misma factura en 24 h devuelve la respuesta original:
+Para reintentar la creación sin duplicar la factura, pasa una `idempotency_key` propia (hasta 64 caracteres). El SDK la envía como header `Idempotency-Key`; repetir la misma llave de idempotencia con la misma factura en 24 h devuelve la respuesta original. Si un 500 dice que no se recibió a tiempo la confirmación del timbrado, repite la misma petición con la misma llave cada minuto: responde 409 durante la verificación y después la factura, o la emite de nuevo si no se timbró. No uses una llave nueva. Ejemplo:
 
 ```python
 api_response = client.invoices.create(invoice, idempotency_key="550e8400-e29b-41d4-a716-446655440000")

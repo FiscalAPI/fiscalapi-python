@@ -63,6 +63,9 @@ class InvoiceService(BaseService):
         Con idempotency_key (hasta 64 caracteres ASCII visibles, sin espacios) se envía el header Idempotency-Key:
         repetir la llave de idempotencia con la misma petición en 24 h devuelve la respuesta original; con otra petición
         responde 422, y mientras la original sigue en proceso, 409. Sin llave de idempotencia el header no se envía.
+        Si un 500 dice que no se recibió a tiempo la confirmación del timbrado, repite la misma petición con la misma
+        llave cada minuto: responde 409 durante la verificación y después la factura, o la emite de nuevo si no se
+        timbró. No uses una llave nueva.
 
         Un 422 también llega cuando el emisor va por id y la llave privada (.key) de su CSD guardado no tiene su
         contraseña; hay que volver a cargar el certificado (.cer) y la llave privada (.key) con su contraseña y, si

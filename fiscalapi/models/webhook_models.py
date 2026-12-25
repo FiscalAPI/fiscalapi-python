@@ -35,6 +35,9 @@ class WebhookEventTypes:
     INVOICE_CANCELLATION_REJECTED: Final = "invoice.cancellation_rejected"
     """La cancelación en proceso se rechazó y la factura volvió a vigente (``C`` → ``V``)."""
 
+    INVOICE_RECOVERED: Final = "invoice.recovered"
+    """Fiscalapi confirmó el timbrado de una factura cuya respuesta pudo no llegar; la factura está vigente (→ ``V``)."""
+
     DOWNLOAD_REQUEST_COMPLETED: Final = "download_request.completed"
     """La solicitud de descarga masiva terminó con éxito (→ ``3``)."""
 
