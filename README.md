@@ -455,7 +455,7 @@ El complemento se envía en `Invoice.complement.comercio_exterior`. Puede combin
 
 > **Escala decimal:** el SAT valida la cantidad de decimales de varios campos. Construye siempre los montos con `Decimal("...")` a partir de una cadena con la escala exacta (`Decimal("0.160000")`, no `Decimal(0.16)`): el SDK preserva los ceros finales al serializar. Una escala incorrecta produce rechazos `CFDI40179` (en `taxRate`) o `CCE122` (en `valorDolares`).
 
-> **Tipo de cambio:** `tipo_cambio_usd` debe ser el publicado en el DOF para la fecha de emisión, y la fecha del comprobante no puede exceder 72 horas al momento del timbrado. Si no coinciden, el PAC responde `CCE121` e indica el valor esperado.
+> **Tipo de cambio:** `tipo_cambio_usd` debe ser el publicado en el DOF para la fecha de emisión, y la fecha del comprobante no puede exceder 72 horas al momento del timbrado. Si no coinciden, el PAC responde `CCE121` e indica el valor esperado. Con `currency_code="USD"`, `exchange_rate` es obligatorio y lleva el mismo valor.
 
 ```python
 from datetime import datetime
@@ -473,6 +473,7 @@ invoice = Invoice(
     payment_form_code="99",
     payment_method_code="PPD",
     currency_code="USD",
+    exchange_rate=Decimal("19.9072"),
     type_code="I",
     expedition_zip_code="42501",
     series="CCE",
@@ -517,7 +518,7 @@ invoice = Invoice(
             clave_de_pedimento_id="A1",
             certificado_origen=0,  # 0 = no funge como certificado de origen, 1 = sí
             incoterm_id="FOB",
-            tipo_cambio_usd=Decimal("16.9722"),
+            tipo_cambio_usd=Decimal("19.9072"),
             # Domicilio del emisor: campos de catálogo SAT, con sufijo Id.
             emisor=ComercioExteriorEmisor(
                 domicilio=ComercioExteriorEmisorDomicilio(

@@ -387,7 +387,7 @@ class InvoicePayment(BaseDto):
     payment_form_code: str = Field(default=..., alias="paymentFormCode", description="Código de la forma de pago.")
     
     currency_code: str = Field(default="MXN", alias="currencyCode", description="Código de la moneda utilizada en el pago: una clave del catálogo c_Moneda del SAT, en mayúsculas, distinta de XXX.")
-    exchange_rate: Optional[Decimal] = Field(default=Decimal("1"), alias="exchangeRate", description="Tipo de cambio FIX conforme a la moneda registrada en la factura. Si la moneda es MXN, el tipo de cambio debe ser 1..")
+    exchange_rate: Optional[Decimal] = Field(default=None, alias="exchangeRate", description="Tipo de cambio de la moneda del pago a MXN. Obligatorio con una moneda distinta de MXN; con MXN puede omitirse.")
     amount: Decimal = Field(default=..., description="Monto del pago.")
     source_bank_tin: Optional[str] = Field(default=None, alias="sourceBankTin", description="RFC del banco origen. (Rfc del banco emisor del pago)")
     source_bank_account: Optional[str] = Field(default=None, alias="sourceBankAccount", description="Cuenta bancaria origen. (Cuenta bancaria del banco emisor del pago)")
@@ -423,7 +423,7 @@ class PaymentComplement(BaseDto):
     payment_date: Optional[str] = Field(default=None, alias="paymentDate", description="Fecha de pago.")
     payment_form_code: Optional[str] = Field(default=None, alias="paymentFormCode", description="Código de la forma de pago.")
     currency_code: Optional[str] = Field(default=None, alias="currencyCode", description="Código de la moneda.")
-    exchange_rate: Optional[Decimal] = Field(default=None, alias="exchangeRate", description="Tipo de cambio.")
+    exchange_rate: Optional[Decimal] = Field(default=None, alias="exchangeRate", description="Tipo de cambio de la moneda del pago a MXN. Obligatorio con una moneda distinta de MXN; con MXN puede omitirse.")
     amount: Optional[Decimal] = Field(default=None, alias="amount", description="Monto del pago.")
     operation_number: Optional[str] = Field(default=None, alias="operationNumber", description="Número de operación.")
     source_bank_tin: Optional[str] = Field(default=None, alias="sourceBankTin", description="RFC del banco origen.")
@@ -431,6 +431,10 @@ class PaymentComplement(BaseDto):
     target_bank_tin: Optional[str] = Field(default=None, alias="targetBankTin", description="RFC del banco destino.")
     target_bank_account: Optional[str] = Field(default=None, alias="targetBankAccount", description="Cuenta bancaria destino.")
     foreign_bank_name: Optional[str] = Field(default=None, alias="foreignBankName", description="Nombre del banco ordenante extranjero. Obligatorio cuando source_bank_tin es XEXX010101000.")
+    payment_type_code: Optional[str] = Field(default=None, alias="paymentTypeCode", description="Tipo de cadena de pago (TipoCadPago): 01, SPEI. Los cuatro datos del comprobante van juntos o no van.")
+    base64_payment_certificate: Optional[str] = Field(default=None, alias="base64PaymentCertificate", description="Certificado del comprobante de pago, en base64 (CertPago).")
+    payment_original_string: Optional[str] = Field(default=None, alias="paymentOriginalString", description="Cadena original del comprobante de pago (CadPago).")
+    signature_value: Optional[str] = Field(default=None, alias="signatureValue", description="Sello digital del comprobante de pago, en base64 (SelloPago).")
     paid_invoices: Optional[list["PaidInvoice"]] = Field(default=None, alias="paidInvoices", description="Facturas pagadas.")
 
     model_config = ConfigDict(populate_by_name=True)
@@ -599,7 +603,7 @@ class Invoice(BaseDto):
     number: Optional[str] = Field(default=None, alias="number", description="Folio de la factura.")
     date: Optional[datetime] = Field(default=None, alias="date", description="Fecha y hora de expedición.")
     payment_conditions: Optional[str] = Field(default=None, alias="paymentConditions", description="Condiciones de pago.")
-    exchange_rate: Optional[Decimal] = Field(default=None, alias="exchangeRate", description="Tipo de cambio FIX.")
+    exchange_rate: Optional[Decimal] = Field(default=None, alias="exchangeRate", description="Tipo de cambio. Obligatorio con una moneda distinta de MXN y XXX: el del día de la operación. Con MXN y XXX puede omitirse.")
     export_code: Optional[str] = Field(default=None, alias="exportCode", description="Código de exportación.")
 
     # Main components
