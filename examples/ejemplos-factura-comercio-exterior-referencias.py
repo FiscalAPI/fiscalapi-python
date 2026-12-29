@@ -67,7 +67,7 @@ current_date = datetime.now().replace(microsecond=0)
 # Tipo de cambio USD publicado en el DOF para la fecha de emision. El PAC lo
 # valida contra el DOF y, cuando no coincide, el error CCE121 informa el valor
 # esperado; actualiza esta constante con ese valor.
-tipo_cambio = Decimal("16.9722")
+tipo_cambio = Decimal("19.9072")
 issuer_id = "<issuer-id>"  # ESCUELA KEMPER URGATE
 recipient_id = "<recipient-id>"  # Persona Fisica Extranjera
 
@@ -142,6 +142,7 @@ def factura_ce_ingreso_con_carta_porte_31_por_referencias():
         payment_form_code="99",
         payment_method_code="PUE",
         currency_code="USD",
+        exchange_rate=tipo_cambio,
         type_code="I",
         expedition_zip_code="42501",
         series="CCE",
@@ -366,8 +367,8 @@ def factura_ce_ingreso_diferentes_monedas_por_referencias():
                         fraccion_arancelaria_id="2402200100",
                         cantidad_aduana=Decimal("2.00"),
                         unidad_aduana_id="01",
-                        valor_unitario_aduana=Decimal("11.74"),
-                        valor_dolares=Decimal("23.47"),
+                        valor_unitario_aduana=Decimal("10.05"),
+                        valor_dolares=Decimal("20.09"),
                     ),
                 ],
             ),
@@ -486,6 +487,7 @@ def factura_ce_receptor_extranjero_por_referencias():
         payment_form_code="99",
         payment_method_code="PPD",
         currency_code="USD",
+        exchange_rate=tipo_cambio,
         type_code="I",
         expedition_zip_code="42501",
         series="CCE",
@@ -565,6 +567,7 @@ def factura_ce_receptor_nacional_por_referencias():
         payment_form_code="99",
         payment_method_code="PPD",
         currency_code="USD",
+        exchange_rate=tipo_cambio,
         type_code="I",
         expedition_zip_code="42501",
         series="CCE",
@@ -834,6 +837,7 @@ def factura_ce_traslado_traslado_mercancia_propia_por_referencias():
     invoice = Invoice(
         version_code="4.0",
         currency_code="USD",
+        exchange_rate=tipo_cambio,
         type_code="T",
         expedition_zip_code="42501",
         series="CCE",
@@ -942,6 +946,7 @@ def factura_ce_traslado_traslado_por_referencias():
     invoice = Invoice(
         version_code="4.0",
         currency_code="USD",
+        exchange_rate=tipo_cambio,
         type_code="T",
         expedition_zip_code="42501",
         series="CCE",
@@ -1021,6 +1026,7 @@ def factura_ce_unidades_de_medida_no_equivalentes_por_referencias():
         payment_form_code="99",
         payment_method_code="PPD",
         currency_code="USD",
+        exchange_rate=tipo_cambio,
         type_code="I",
         expedition_zip_code="42501",
         series="CCE",

@@ -2,6 +2,22 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [Sin publicar]
+
+### Cambios incompatibles (BREAKING)
+
+- `InvoicePayment.exchange_rate` ya no vale `Decimal("1")` por omisión: es `None` y, sin asignarlo, no se envía, como en `Invoice` y `PaymentComplement`. Un pago en `MXN` no cambia. Con otra moneda, asigna el tipo de cambio del día de la operación.
+- API, crear factura (`POST /api/v4/invoices`) y calcular importes (`POST /api/v4/invoices/calculate`): con una moneda distinta de `MXN` y `XXX`, `exchange_rate` es obligatorio; si falta, responde 400 de validación. En `USD` tampoco puede valer 1. Aplica al tipo de cambio de la factura, con `currency_code`, y al del complemento de pago, con la moneda del pago. Con `MXN` y `XXX` puede omitirse. Para migrar, envía el tipo de cambio del día de la operación.
+- API, complemento de pago: los cuatro datos del comprobante SPEI (`payment_type_code`, `base64_payment_certificate`, `payment_original_string` y `signature_value` de `PaymentComplement`) van juntos o no van. Si llegan incompletos o no son válidos, la factura responde 400 de validación. `payment_type_code` es `01`; el certificado y el sello van en base64, y la cadena original, de 1 a 8,192 caracteres.
+
+### Agregado
+
+- `PaymentComplement`: `payment_type_code`, `base64_payment_certificate`, `payment_original_string` y `signature_value` (`Optional[str]`), los datos del comprobante SPEI del pago (TipoCadPago, CertPago, CadPago y SelloPago). Sin asignarlos, no se envían.
+
+### Documentación
+
+- Los ejemplos de Comercio Exterior en `USD` envían `exchange_rate`, con el mismo valor que `tipo_cambio_usd`.
+
 ## [4.0.498] - 2026-12-24
 
 ### Agregado
