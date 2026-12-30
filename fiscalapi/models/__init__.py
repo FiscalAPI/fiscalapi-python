@@ -122,7 +122,6 @@ from .fiscalapi_models import (
     RelatedInvoice,
     PaidInvoiceTax,
     PaidInvoice,
-    InvoicePayment,
     # Complement models
     LocalTax,
     LocalTaxesComplement,
@@ -253,7 +252,6 @@ __all__ = [
     "RelatedInvoice",
     "PaidInvoiceTax",
     "PaidInvoice",
-    "InvoicePayment",
     # Complement models
     "LocalTax",
     "LocalTaxesComplement",

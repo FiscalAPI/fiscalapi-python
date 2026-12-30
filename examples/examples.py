@@ -901,8 +901,8 @@ def main ():
     #     "taxObjectCode": "01"
     #     }
     # ],
-    # "payments": [
-    #     {
+    # "complement": {
+    #     "payment": {
     #     "paymentDate": "2024-06-03T14:44:56",
     #     "paymentFormCode": "28",
     #     "currencyCode": "MXN",
@@ -935,7 +935,7 @@ def main ():
     #         }
     #     ]
     #     }
-    # ]
+    # }
     # }'
     
     
@@ -986,8 +986,8 @@ def main ():
     #         )
     #     ],
     #     # pagos recibidos
-    #     payments=[
-    #         InvoicePayment(
+    #     complement=InvoiceComplement(
+    #         payment=PaymentComplement(
     #             payment_date=datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
     #             payment_form_code="28",
     #             currency_code="MXN",
@@ -1020,7 +1020,7 @@ def main ():
     #                 )
     #             ]
     #         )
-    #     ]
+    #     )
         
     # )
     
@@ -1051,8 +1051,8 @@ def main ():
     #   "recipient": {
     #     "id": "96b46762-d246-4a67-a562-510a25dbafa9"
     #   },
-    #   "payments": [
-    #     {
+    #   "complement": {
+    #     "payment": {
     #       "paymentDate": "2024-06-03T14:44:56",
     #       "paymentFormCode": "28",
     #       "currencyCode": "MXN",
@@ -1085,7 +1085,7 @@ def main ():
     #         }
     #       ]
     #     }
-    #   ]
+    #   }
     # }'
     
     
@@ -1110,8 +1110,8 @@ def main ():
     #     # sin conceptos (items)
       
     #     # pagos recibidos
-    #     payments=[
-    #         InvoicePayment(
+    #     complement=InvoiceComplement(
+    #         payment=PaymentComplement(
     #             payment_date=datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
     #             payment_form_code="28",
     #             currency_code="MXN",
@@ -1144,7 +1144,7 @@ def main ():
     #                 )
     #             ]
     #         )
-    #     ]
+    #     )
     # )
     
     # api_response = client.invoices.create(payment_invoice)

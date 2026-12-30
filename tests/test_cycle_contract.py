@@ -19,7 +19,6 @@ import pytest
 from fiscalapi import (
     BaseDto,
     CancelInvoiceRequest,
-    InvoicePayment,
     Person,
     ProductTax,
     TaxCredential,
@@ -175,26 +174,10 @@ def test_catalog_keys_are_sent_as_is():
         assert model.model_dump(by_alias=True)["taxFlagCode"] == "X"
 
 
-def test_invoice_payment_accepts_any_currency_code_and_defaults_to_mxn():
-    common = dict(
-        payment_date="2026-10-08T10:00:00",
-        payment_form_code="03",
-        amount=Decimal("100"),
-        source_bank_tin="BSM970519DU8",
-        source_bank_account="1234567891",
-        target_bank_tin="BBA830831LJ2",
-        target_bank_account="0123456789",
-        paid_invoices=[],
-    )
-
-    assert InvoicePayment(currency_code="CAD", **common).model_dump(by_alias=True)["currencyCode"] == "CAD"
-    assert InvoicePayment(**common).currency_code == "MXN"
-
-
 BANK_KEYS = ("sourceBankTin", "sourceBankAccount", "targetBankTin", "targetBankAccount")
 
 
-def test_invoice_payment_bank_fields_are_optional_and_sent_as_given():
+def test_payment_complement_bank_fields_are_optional_and_sent_as_given():
     common = dict(payment_date="2026-10-08T10:00:00", amount=Decimal("100"), paid_invoices=[])
     bank = dict(
         source_bank_tin="BSM970519DU8",
@@ -203,8 +186,8 @@ def test_invoice_payment_bank_fields_are_optional_and_sent_as_given():
         target_bank_account="1234567890",
     )
 
-    cash = InvoicePayment(payment_form_code="01", **common).model_dump(by_alias=True, exclude_none=True)
-    card = InvoicePayment(payment_form_code="28", **common, **bank).model_dump(by_alias=True, exclude_none=True)
+    cash = PaymentComplement(payment_form_code="01", **common).model_dump(by_alias=True, exclude_none=True)
+    card = PaymentComplement(payment_form_code="28", **common, **bank).model_dump(by_alias=True, exclude_none=True)
 
     assert not set(BANK_KEYS) & cash.keys()
     assert [card[key] for key in BANK_KEYS] == list(bank.values())
