@@ -2,6 +2,17 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.603] - 2026-12-29
+
+### Cambios incompatibles (BREAKING)
+
+- Se retiran `Invoice.payments` y el modelo `InvoicePayment`, que solo servía para ese campo: la API no lee pagos en la raíz de la factura y responde 400 a una factura de pago que no trae `complement.payment`. Usa `complement=InvoiceComplement(payment=PaymentComplement(...))` y quita `InvoicePayment` de tus `import`. En `PaymentComplement`, `currency_code` no tiene valor por omisión: asígnalo.
+
+### Correcciones
+
+- `PaidInvoiceTax.base`: la base del impuesto conforme al monto del pago. Antes el modelo la descartaba sin avisar. La API la exige con el factor `Cuota` y hace falta cuando la factura pagada tiene más de una tasa.
+- `PaidInvoiceTax.tax_rate` es opcional: un impuesto con el factor `Exento` no la lleva, y antes no se podía crear. Al leerlo, su tipo es `Optional[Decimal]`.
+
 ## [4.0.601] - 2026-12-29
 
 ### Cambios incompatibles (BREAKING)

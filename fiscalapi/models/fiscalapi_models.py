@@ -353,9 +353,10 @@ class RelatedInvoice(BaseDto):
 
 class PaidInvoiceTax(BaseDto):
     """Modelo para los impuestos aplicables a la factura pagada."""
+    base: Optional[Decimal] = Field(default=None, alias="base", description="Base del impuesto conforme al monto del pago, en la moneda de la factura pagada. Obligatoria con el factor Cuota.")
     tax_code: str = Field(default=..., alias="taxCode", description="Código del impuesto.")
     tax_type_code: str = Field(default=..., alias="taxTypeCode", description="Tipo de factor.")
-    tax_rate: Decimal = Field(default=..., alias="taxRate", description="Tasa del impuesto.")
+    tax_rate: Optional[Decimal] = Field(default=None, alias="taxRate", description="Tasa del impuesto. Un impuesto con el factor Exento no la lleva.")
     tax_flag_code: Optional[str] = Field(default=None, alias="taxFlagCode", description="Código que indica la naturaleza del impuesto. (T)raslado o (R)etención.")
     
     model_config = ConfigDict(populate_by_name=True)
@@ -374,29 +375,10 @@ class PaidInvoice(BaseDto):
     number: Optional[str] = Field(default=None, alias="number", description="Folio de la factura pagada.")
     currency_code: str = Field(default="MXN", alias="currencyCode", description="Código de la moneda utilizada en la factura pagada.")
     tax_object_code: str = Field(default=..., alias="taxObjectCode", description="Código de obligaciones de impuesto.")
-    equivalence: Optional[Decimal] = Field(default=Decimal("1"), description="Equivalencia de la moneda. Este campo es obligatorio cuando la moneda del documento relacionado (PaidInvoice.CurrencyCode) difiere de la moneda en que se realiza el pago ( InvoicePayment.CurrencyCode).")
+    equivalence: Optional[Decimal] = Field(default=Decimal("1"), description="Equivalencia de la moneda. Este campo es obligatorio cuando la moneda del documento relacionado (PaidInvoice.CurrencyCode) difiere de la moneda en que se realiza el pago (PaymentComplement.CurrencyCode).")
     paid_invoice_taxes: list[PaidInvoiceTax] = Field(default=..., alias="paidInvoiceTaxes", description="Impuestos aplicables a la factura pagada.")
     
     model_config = ConfigDict(populate_by_name=True)
-    
-
-    
-class InvoicePayment(BaseDto):
-    """Modelo para los pagos recibidos para liquidar la factura."""
-    payment_date: str = Field(default=..., alias="paymentDate", description="Fecha de pago.")
-    payment_form_code: str = Field(default=..., alias="paymentFormCode", description="Código de la forma de pago.")
-    
-    currency_code: str = Field(default="MXN", alias="currencyCode", description="Código de la moneda utilizada en el pago: una clave del catálogo c_Moneda del SAT, en mayúsculas, distinta de XXX.")
-    exchange_rate: Optional[Decimal] = Field(default=None, alias="exchangeRate", description="Tipo de cambio de la moneda del pago a MXN. Obligatorio con una moneda distinta de MXN; con MXN puede omitirse.")
-    amount: Decimal = Field(default=..., description="Monto del pago.")
-    source_bank_tin: Optional[str] = Field(default=None, alias="sourceBankTin", description="RFC del banco origen. (Rfc del banco emisor del pago)")
-    source_bank_account: Optional[str] = Field(default=None, alias="sourceBankAccount", description="Cuenta bancaria origen. (Cuenta bancaria del banco emisor del pago)")
-    target_bank_tin: Optional[str] = Field(default=None, alias="targetBankTin", description="RFC del banco destino. (Rfc del banco receptor del pago)")
-    target_bank_account: Optional[str] = Field(default=None, alias="targetBankAccount", description="Cuenta bancaria destino (Cuenta bancaria del banco receptor del pago)")
-    paid_invoices: list[PaidInvoice] = Field(default=..., alias="paidInvoices", description="Facturas pagadas con el pago recibido.")
-    
-    model_config = ConfigDict(populate_by_name=True)
-
 
 
 # ===== Complement models =====
@@ -631,9 +613,6 @@ class Invoice(BaseDto):
     status: Optional[CatalogDto] = Field(default=None, alias="status", description="Estatus de la factura.")
     responses: Optional[list[InvoiceResponse]] = Field(default=None, alias="responses", description="Respuestas del SAT.")
     tenant_id: Optional[str] = Field(default=None, alias="tenantId", description="ID del tenant al que pertenece la factura. Solo lectura.")
-
-    # Legacy field for backward compatibility
-    payments: Optional[list[InvoicePayment]] = Field(default=None, alias="payments", description="[Deprecado] Use complement.payment en su lugar.")
 
     model_config = ConfigDict(populate_by_name=True)
 
